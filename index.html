@@ -400,7 +400,6 @@
         const password = document.getElementById('userPassword').value;
         const name = document.getElementById('userName').value.trim();
         
-        // التحقق من أن كلمة المرور 8 خانات على الأقل وتحتوي على حروف وأرقام
         const passRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
         
         if (!passRegex.test(password)) {
@@ -414,17 +413,14 @@
         authError.classList.add('hidden');
 
         if (!isLoginMode) {
-          // تسجيل حساب جديد وحفظه
           const userData = { name, phone, password };
           localStorage.setItem('aiHorizonUser', JSON.stringify(userData));
           alert(language === 'ar' ? 'تم إنشاء الحساب بنجاح!' : 'Account created successfully!');
         } else {
-          // محاكاة تسجيل الدخول (التحقق من وجود الحساب)
           const savedUser = JSON.parse(localStorage.getItem('aiHorizonUser'));
           if (savedUser && savedUser.phone === phone) {
             alert(language === 'ar' ? 'مرحباً بعودتك!' : 'Welcome back!');
           } else {
-            // إذا لم يكن مخزناً مسبقاً، نقوم بتسجيله بالرقم المدخل مؤقتاً
             const userData = { name: 'مستخدم أفق الذكاء', phone, password };
             localStorage.setItem('aiHorizonUser', JSON.stringify(userData));
           }
@@ -474,9 +470,8 @@
         if(index===item.correct)button.classList.add('correct');
         else if(index===selected)button.classList.add('wrong');
       });
-      if(selected===item.correct){score++;feedback.textContent=language==='ar'?'إجابة صحيحة! ':'Correct! '+t(item.feedback);}
+      if(selected===item.correct){score++;feedback.textContent=(language==='ar'?'إجابة صحيحة! ':'Correct! ')+t(item.feedback);}
       else feedback.textContent=(language==='ar'?'ليست الإجابة الصحيحة. ':'Not quite. ')+t(item.feedback);
-      if(selected===item.correct && language==='ar') feedback.textContent+=' '+t(item.feedback);
       feedback.className='mt-5 rounded-xl p-4 text-sm leading-7 border border-cyan-400/20 bg-cyan-950/30 text-slate-200';
       nextButton.disabled=false;
     }
@@ -508,6 +503,7 @@
     }
     if(window.Chart)updateCharts();
     if(window.lucide)lucide.createIcons();
+    renderQuestion();
     checkAuthStatus();
 
     // جزيئات متحركة في الخلفية
